@@ -15,8 +15,13 @@ const PORT = 8080;
 const HOME = process.env.HOME;
 const SERVERS_DIR = path.join(HOME, 'servers');
 const TMP_DIR = path.join(HOME, '.librehost_tmp');
-const PLAYIT_SECRET = '089115f86c537696ef4950bdfb22f4ef90d704d5a03ac16c0c8b6181ce479833';
-const TUNNEL_DOMAIN = 'lr-employee.tun.ply.gg';
+const configPath = path.join(__dirname, 'config.json');
+const localConfig = fs.existsSync(configPath)
+  ? JSON.parse(fs.readFileSync(configPath, 'utf8'))
+  : {};
+
+const PLAYIT_SECRET = process.env.PLAYIT_SECRET || localConfig.playitSecret || '';
+const TUNNEL_DOMAIN = process.env.TUNNEL_DOMAIN || localConfig.tunnelDomain || '';
 
 fs.mkdirSync(SERVERS_DIR, { recursive: true });
 fs.mkdirSync(TMP_DIR, { recursive: true });
